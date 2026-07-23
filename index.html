@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdo Elmasry | الموقع الرسمي</title>
+    
+    <style>
+        /* إعدادات ألوان الجيمنج (أزرق وبنفسجي نيون) */
+        :root {
+            --bg-color: #0b0813; 
+            --primary-color: #8a2be2; 
+            --secondary-color: #00d2ff; 
+            --text-color: #ffffff;
+            --card-bg: #141026; 
+            --accent-color: #a29bfe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* الهيدر */
+        header {
+            background-color: rgba(20, 16, 38, 0.95);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.3);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* القسم الرئيسي (البانر) */
+        .hero {
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(11, 8, 19, 0.8), rgba(11, 8, 19, 1)), url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=1920') no-repeat center center/cover;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--accent-color);
+            margin-bottom: 35px;
+            max-width: 700px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary-color), #6c5ce7);
+            color: white;
+            padding: 14px 35px;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.6);
+            background: linear-gradient(45deg, #6c5ce7, var(--secondary-color));
+        }
+
+        /* قسم الفيديوهات الجديد */
+        .videos-section {
+            padding: 80px 8%; 
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--secondary-color);
+        }
+
+        .videos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            border: 2px solid transparent;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 350px; 
+            max-width: 380px; 
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
+        }
+
+        .thumbnail-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; 
+            overflow: hidden;
+        }
+
+        .thumbnail-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-info {
+            padding: 20px;
+            text-align: right;
+        }
+
+        .video-info h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        /* قسم التواصل */
+        .contact-section {
+            background-color: var(--card-bg);
+            padding: 80px 8%;
+            text-align: center;
+            border-top: 1px solid #2d244c;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+            background-color: #1b1635;
+            border: 1px solid #3d316a;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-yt:hover { border-color: #ff0000; color: #ff0000; }
+        .btn-dc:hover { border-color: #5865f2; color: #5865f2; }
+        .btn-mail:hover { border-color: var(--secondary-color); color: var(--secondary-color); }
+
+        /* الفوتر */
+        footer {
+            background-color: #07050d;
+            text-align: center;
+            padding: 25px;
+            font-size: 15px;
+            color: var(--accent-color);
+            border-top: 1px solid #1b1635;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 38px; }
+            nav ul li { margin: 0 10px; }
+            .video-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل (الهيدر) -->
+    <header>
+        <a href="#" class="logo">Abdo <span>Elmasry</span></a>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#videos">أحدث الفيديوهات</a></li>
+                <li><a href="#contact">تواصل معي</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي (البانر) -->
+    <section class="hero">
+        <h1>مرحباً بكم في عالمي! 🔥</h1>
+        <p>أنا عبده المصري، صانع محتوى أشارككم فيديوهاتي الحصرية وتحدياتي الأسطورية. اشترك الآن لتنضم لجيش الأساطير!</p>
+        <a href="https://www.youtube.com/channel/UCq3HMVgjoQp35jGE6EQe3fw" target="_blank" class="btn">اشترك في القناة الآن</a>
+    </section>
+
+    <!-- قسم الفيديوهات -->
+    <section class="videos-section" id="videos">
+        <h2 class="section-title">الفيديوهات <span>المختارة</span></h2>
+        <div class="videos-grid">
+            
+            <!-- فيديو 1: وان بلوك مع بيبو -->
+            <a href="https://www.youtube.com/watch?v=G7rGL2YlJ9E" target="_blank" class="video-card">
+                <div class="thumbnail-container">
+                    <img src="https://img.youtube.com/vi/G7rGL2YlJ9E/hqdefault.jpg" alt="وان بلوك مع بيبو">
+                </div>
+                <div class="video-info">
+                    <h3>وان بلوك مع بيبو 🧱</h3>
+                    <p style="color: var(--accent-color); font-size: 14px;">مغامرة شيقة ومضحكة في عالم البلوكة الواحدة مع بيبو، شوفوا إيه اللي حصل!</p>
+                </div>
+            </a>
+
+            <!-- فيديو 2: أسئلة المتابعين -->
+            <a href="https://www.youtube.com/watch?v=n5cSQ0oNI5M" target="_blank" class="video-card">
+                <div class="thumbnail-container">
+                    <img src="https://img.youtube.com/vi/n5cSQ0oNI5M/hqdefault.jpg" alt="أسئلة المتابعين">
+                </div>
+                <div class="video-info">
+                    <h3>فيديو أسئلة المتابعين 💬</h3>
+                    <p style="color: var(--accent-color); font-size: 14px;">أجبت على أقوى وأغرب أسئلتكم بكل صراحة وكشفت لكم بعض الأسرار.</p>
+                </div>
+            </a>
+
+            <!-- فيديو 3: محترف pvp -->
+            <a href="https://www.youtube.com/watch?v=F-nNeHqXZx4" target="_blank" class="video-card">
+                <div class="thumbnail-container">
+                    <img src="https://img.youtube.com/vi/F-nNeHqXZx4/hqdefault.jpg" alt="محترف pvp في ماين كرافت">
+                </div>
+                <div class="video-info">
+                    <h3>حاولت أصير محترف pvp في ماين كرافت! ⚔️</h3>
+                    <p style="color: var(--accent-color); font-size: 14px;">رحلة التحدي والجلد لتطوير مستواي في سيرفرات الـ PvP.</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- قسم التواصل الاجتماعي -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">تابعني وتواصل معي</h2>
+        <p style="color: var(--accent-color);">انضم لسيرفر الديسكورد عشان نلعب ونقضي وقت أسطوري سوا، أو تواصل معي عبر الإيميل للأعمال!</p>
+        <div class="social-links">
+            <a href="https://www.youtube.com/channel/UCq3HMVgjoQp35jGE6EQe3fw" target="_blank" class="social-btn btn-yt">يوتيوب</a>
+            <a href="https://discord.gg/rpUQqp5ex4" target="_blank" class="social-btn btn-dc">ديسكورد الرسمي</a>
+            <a href="mailto:boodymouds2002@gmail.com" class="social-btn btn-mail">إيميل التواصل الإعلاني</a>
+        </div>
+    </section>
+
+    <!-- أسفل الصفحة (الفوتر) -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 | تصميم الموقع لـ Abdo Elmasry</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log("تم تحميل موقع Abdo Elmasry بنجاح! 🎮💜");
+        });
+    </script>
+</body>
+</html>
